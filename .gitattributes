@@ -1,0 +1,5 @@
+# Keep LF everywhere (patch files and byte-exact test vectors depend on it); .bat needs CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.patch -text
+*.json text eol=lf
