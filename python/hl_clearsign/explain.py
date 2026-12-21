@@ -90,6 +90,8 @@ def sanitize(e: "Explanation") -> "Explanation":
     if changed:
         e.risks.append(Risk(DANGER, SPOOF_RISK))
     return e
+
+
 INFO, WARN, DANGER, CRITICAL = "info", "warn", "danger", "critical"
 _LEVEL_ORDER = {INFO: 0, WARN: 1, DANGER: 2, CRITICAL: 3}
 

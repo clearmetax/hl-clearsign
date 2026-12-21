@@ -74,7 +74,7 @@ Add quantum-safe key  [Testnet]
 | ERC-8499 | Matches the published test-root fingerprint `35d10f26` and the ML-DSA-65 vector |
 | `/core` (post-quantum path) | Python and TypeScript reproduce every vector in `hyperliquid-dex/slh-auth-example`; testnet recovers our ECDSA signer from our payload digest |
 | Display safety | Newlines, direction overrides, invisible characters and very long text are escaped or shortened and flagged; a request can't forge a "✓ Verified" line |
-| Packaging | Wheel and sdist pass `twine check` and install cleanly on Python 3.9; the npm tarball imports in a fresh project, typechecks under `node16` and `bundler`, and bundles for browsers (26 KB gzipped; 75 KB with `/core`) |
+| Packaging | Wheel and sdist pass `twine check` and install cleanly (Python 3.10+); the npm tarball imports in a fresh project, typechecks under `node16` and `bundler`, and bundles for browsers (26 KB gzipped; 75 KB with `/core`) |
 
 What "verified" does and doesn't prove: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
@@ -91,7 +91,7 @@ What "verified" does and doesn't prove: [docs/THREAT_MODEL.md](docs/THREAT_MODEL
 | `sdk-pr-src/` | The PR's tests and example |
 | `tools/` | Spec builder, spec watcher (weekly CI), PR builder, live testnet check |
 | `submission/` | Pull-request and issue texts |
-| `.github/workflows/ci.yml` | Python 3.9–3.13, Node 20/22, PR build, optional live check |
+| `.github/workflows/ci.yml` | Python 3.10–3.13, Node 20/22, PR build, optional live check |
 
 ## Use
 

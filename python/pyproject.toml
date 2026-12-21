@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Show exactly what a Hyperliquid signature does, in plain words, and prove it matches what is signed."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["msgpack>=1.0", "eth-account>=0.10", "eth-utils>=2.0", "eth-keys>=0.4"]
 
 [project.optional-dependencies]
