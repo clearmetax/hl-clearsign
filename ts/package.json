@@ -1,0 +1,54 @@
+{
+  "name": "hl-clearsign",
+  "version": "0.2.0",
+  "description": "Show exactly what a Hyperliquid signature does, in plain words, and prove it matches what is signed.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./guard": {
+      "types": "./dist/guard.d.ts",
+      "import": "./dist/guard.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./pq": {
+      "types": "./dist/pq.d.ts",
+      "import": "./dist/pq.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@msgpack/msgpack": "^3.1.2",
+    "viem": "^2.31.0",
+    "@noble/curves": "^2.0.1",
+    "@noble/post-quantum": "^0.5.0",
+    "@noble/hashes": "^1.8.0",
+    "@scure/bip39": "^1.6.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hl-clearsign"
+version = "0.2.0"
+description = "Show exactly what a Hyperliquid signature does, in plain words, and prove it matches what is signed."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["msgpack>=1.0", "eth-account>=0.10", "eth-utils>=2.0", "eth-keys>=0.4"]
+
+[project.optional-dependencies]
+pq = ["slh-dsa==0.2.5", "mnemonic>=0.20"]
+test = ["pytest>=8", "hyperliquid-python-sdk"]
+
+[project.urls]
+Source = "https://github.com/clearmetax/hl-clearsign"
+
+[tool.setuptools]
+packages = ["hl_clearsign"]

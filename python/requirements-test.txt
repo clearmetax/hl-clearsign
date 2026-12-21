@@ -1,0 +1,7 @@
+msgpack==1.2.4
+eth-account==0.13.7
+eth-utils==5.3.1
+slh-dsa==0.2.5
+mnemonic==0.21
+pytest==9.1.1
+hyperliquid-python-sdk @ git+https://github.com/hyperliquid-dex/hyperliquid-python-sdk@8d8e554faf30b53be91deb69679aba4ee8cdf626

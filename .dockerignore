@@ -1,0 +1,9 @@
+node_modules/
+ts/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+htmlcov/
+.coverage
+.git/
