@@ -18,7 +18,7 @@ if %errorlevel%==0 (
   echo Docker is installed but not running. Falling back to local Python + Node.
 )
 
-where python >nul 2>nul || (echo Python 3.9+ not found. Install it or start Docker Desktop. & goto :fail)
+where python >nul 2>nul || (echo Python 3.10+ not found. Install it or start Docker Desktop. & goto :fail)
 where npm >nul 2>nul || (echo Node.js 22+ not found. Install it or start Docker Desktop. & goto :fail)
 where git >nul 2>nul || (echo Git not found ^(needed to install the pinned Hyperliquid SDK^). & goto :fail)
 

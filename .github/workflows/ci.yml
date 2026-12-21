@@ -74,6 +74,20 @@ jobs:
           git -C /tmp/sdk checkout 8d8e554faf30b53be91deb69679aba4ee8cdf626
           pip install -e /tmp/sdk pytest pytest-recording vcrpy pytest-cov black isort pyupgrade flake8 mypy bandit pylint
           python tools/build_sdk_pr.py /tmp/sdk
+      - name: Committed patch is current with the source
+        run: git diff --exit-code -- sdk-pr
+      - name: Maintainers' own checks on a clean SDK with the patch applied (make pre-commit, clear-sign tests)
+        run: |
+          git clone https://github.com/hyperliquid-dex/hyperliquid-python-sdk /tmp/clean
+          cd /tmp/clean
+          git checkout 8d8e554faf30b53be91deb69679aba4ee8cdf626
+          git apply "$GITHUB_WORKSPACE/sdk-pr/clear-signing.patch"
+          git add -A
+          pip install poetry==2.0.1
+          poetry config virtualenvs.in-project true
+          poetry install
+          poetry run pre-commit run --all-files --show-diff-on-failure
+          poetry run pytest -c pyproject.toml tests/clear_sign_test.py
 
   spec-watch:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}

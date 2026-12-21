@@ -55,7 +55,8 @@ def main(sdk: pathlib.Path):
     run(["isort", "--settings-path", "pyproject.toml", *files], sdk)
     run(["black", "-q", "--config", "pyproject.toml", *files], sdk)
     run(["flake8", "--ignore=E501,E203,W503", *files], sdk)
-    run(["mypy", "--config-file", "pyproject.toml", str(dst.relative_to(sdk))], sdk)
+    # Same scope as the SDK's own mypy pre-commit hook: the whole repo, tests included.
+    run(["mypy", "--config-file", "pyproject.toml", "./"], sdk)
     run(["bandit", "-q", "-r", str(dst.relative_to(sdk))], sdk)
     run(["pylint", "--fail-under=10", str(dst.relative_to(sdk)), *[f for f in files[1:] if f.startswith("tests")]], sdk)
     run([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider"], sdk)

@@ -16,7 +16,7 @@ from .meta import MAINNET_API_URL, TESTNET_API_URL
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "ts" / "test" / "corpus.json"
-DEMO = ["main-order-0", "main-tpsl", "main-x-twap", "main-x-to-evm", "main-usdsend", "main-agent",
+DEMO = ["main-tpsl", "main-x-twap", "main-x-to-evm", "main-usdsend", "main-agent",
         "main-tomultisig", "main-ms-envelope", "main-tampered", "main-blind", "main-x-evil-extra-field",
         "main-env-domain-salt"]
 
